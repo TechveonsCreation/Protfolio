@@ -1,54 +1,46 @@
-import { ExternalLink, Github } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import './Projects.css';
 
 const projectsData = [
     {
         id: 1,
-        title: 'E-Commerce Platform',
+        title: 'Restaurant Website',
         category: 'Web Development',
-        description: 'A full-stack e-commerce solution with dynamic product filtering, seamless checkout, and integrated payment gateways.',
-        tags: ['React', 'Node.js', 'Stripe'],
-        image: 'https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&q=80&w=800'
+        description: 'Modern restaurant UI with menu and responsive design',
+        link: 'https://restaurant-web-kohl-kappa.vercel.app/',
+        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=800'
     },
     {
         id: 2,
-        title: 'Fintech Dashboard',
-        category: 'UI/UX Design',
-        description: 'Modern financial dashboard for an enterprise client focusing on real-time data visualization and clean aesthetics.',
-        tags: ['Figma', 'React', 'Tailwind'],
-        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800'
+        title: 'Hospital Website',
+        category: 'Web Development',
+        description: 'Clean and professional clinic website with appointment UI',
+        link: 'https://hospital-web-rosy.vercel.app/',
+        image: 'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&q=80&w=800'
     },
     {
         id: 3,
-        title: 'Social Connect App',
-        category: 'App Development',
-        description: 'A cross-platform mobile application enabling secure networking and seamless media sharing for professionals.',
-        tags: ['React Native', 'Firebase'],
-        image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&q=80&w=800'
+        title: 'Astrology Website',
+        category: 'Web Development',
+        description: 'Tamil astrology (jothidam) website with premium design',
+        link: 'https://astrology-web-one.vercel.app/',
+        image: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&q=80&w=800'
     },
     {
         id: 4,
-        title: 'Tech Startup Branding',
-        category: 'Branding',
-        description: 'Complete brand identity including logo creation, typography system, and marketing collateral for an AI startup.',
-        tags: ['Illustrator', 'Photoshop'],
-        image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=800'
+        title: 'Real Estate Website',
+        category: 'Web Development',
+        description: 'Property listing website with modern UI',
+        link: 'https://real-estate-web-red-six.vercel.app/',
+        image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&q=80&w=800'
     },
     {
         id: 5,
-        title: 'Digital Marketing Campaign',
-        category: 'Content Creation',
-        description: 'A high-converting video and poster campaign series that boosted client engagement by over 300%.',
-        tags: ['Premiere Pro', 'After Effects'],
-        image: 'https://images.unsplash.com/photo-1432888117426-11b3bc2e2a01?auto=format&fit=crop&q=80&w=800'
-    },
-    {
-        id: 6,
-        title: 'Corporate Portfolio',
+        title: 'Gym Website',
         category: 'Web Development',
-        description: 'A sleek, premium portfolio website designed to showcase enterprise services with stunning scroll animations.',
-        tags: ['Vanilla CSS', 'React'],
-        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800'
+        description: 'Fitness website with bold and modern layout',
+        link: 'https://gym-web-kappa-rosy.vercel.app/',
+        image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=800'
     }
 ];
 
@@ -70,10 +62,15 @@ const Projects = () => {
                         <div key={project.id} className="project-card">
                             <div className="project-image-wrapper">
                                 <div className="project-overlay">
-                                    <div className="project-links">
-                                        <button className="icon-btn" aria-label="View Project"><ExternalLink size={20} /></button>
-                                        <button className="icon-btn" aria-label="Source Code"><Github size={20} /></button>
-                                    </div>
+                                    <a 
+                                        href={project.link} 
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                        className="live-demo-btn"
+                                    >
+                                        <ExternalLink size={18} />
+                                        Live Demo
+                                    </a>
                                 </div>
                                 <img src={project.image} alt={project.title} className="project-image" loading="lazy" />
                             </div>
@@ -81,11 +78,6 @@ const Projects = () => {
                                 <span className="project-category">{project.category}</span>
                                 <h3 className="project-title">{project.title}</h3>
                                 <p className="project-description">{project.description}</p>
-                                <div className="project-tags">
-                                    {project.tags.map((tag, idx) => (
-                                        <span key={idx} className="project-tag">{tag}</span>
-                                    ))}
-                                </div>
                             </div>
                         </div>
                     ))}
